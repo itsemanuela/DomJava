@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      body div,
+      footer {
+        padding: 1rem;
+      }
+
+      footer {
+        padding: 1rem;
+        background-color: black;
+        color: white;
+      }
+
+      .myHeading {
+        color: #ff00d6;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="first-div">
+      <h1>Questo è il titolo della pagina</h1>
+      <h2>Questo è il sottotitolo della pagina</h2>
+    </div>
+
+    <div>
+      <hr />
+
+      <ul id="firstList">
+        <li>1st</li>
+        <li>2nd</li>
+        <li>3rd</li>
+      </ul>
+
+      <ul id="secondList">
+        <li>1st</li>
+        <li>2nd</li>
+        <li>3rd</li>
+      </ul>
+
+      <a id="LinkChanges" href="https://epicode.com/it/"
+        >Questo link porta al sito di Epicode</a
+      >
+
+      <div class="p-change">
+        <p>Questo testo è un placeholder per gli esercizi</p>
+      </div>
+    </div>
+
+    <div class="p-change">
+      <p>Anche questo testo è per gli esercizi</p>
+      <h2 id="changeMyColor" style="color: #ff00d6">
+        Apri questa pagina con VSCode per scoprire gli esercizi
+      </h2>
+    </div>
+
+    <div id="tableArea"></div>
+
+    <footer>
+      <h3>
+        DOM Manipulation is super
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/Manipulating_documents"
+          >AWESOME!</a
+        >
+      </h3>
+    </footer>
+    <script>
+      /* ESERCIZIO 1
+               Scrivi una funzione per cambiare il titolo della pagina in qualcos'altro
+            */
+
+      const changeTitle = function (cambio) {
+        const titleh1 = document.getElementsByTagName("h1")[0];
+        titleh1.innerText = "Questo è il mio nuovo titolo con colore cambiato";
+        titleh1.style.color = "blue";
+      };
+      changeTitle();
+
+      /* ESERCIZIO 2
+               Scrivi una funzione per aggiungere al titolo della pagina una classe "myHeading"
+            */
+
+      const addClassToTitle = function (title1) {
+        const addTitle = document.querySelector("h1");
+        addTitle.classList.add("myHeading");
+        console.log(addTitle);
+      };
+
+      addClassToTitle();
+
+      /* ESERCIZIO 3
+               Scrivi una funzione che cambi il testo dei p figli di un div
+              */
+
+      const changePcontent = function (changep) {
+        const cambiop = document.querySelectorAll(".p-change>p");
+        for (let i = 0; i < cambiop.length; i++) {
+          cambiop[i].innerText = "Cambio tutti i p figli di div";
+          cambiop[i].style.color = "green";
+          cambiop[i].style.fontWeight = "bold";
+          cambiop[i].style.fontSize = "1,6em";
+        }
+      };
+      changePcontent();
+
+      /* ESERCIZIO 4
+               Scrivi una funzione che cambi la proprietà href di ogni link (tranne quello nel footer) con il valore https://www.google.com
+              */
+
+      const changeUrls = function () {
+        const changeA = document.getElementById("LinkChanges");
+        changeA.setAttribute("href", "https://www.google.com");
+      };
+      changeUrls();
+
+      /* ESERCIZIO 5
+               Scrivi una funzione che aggiunga un nuovo elemento lista alla seconda lista non ordinata
+            */
+
+      const addToTheSecond = function () {
+        const aggiungo = document.getElementById("secondList");
+        const newElement = document.createElement("li");
+        newElement.innerText =
+          "Questo è l'elemento aggiuntivo della seconda lista";
+        aggiungo.appendChild(newElement);
+      };
+      addToTheSecond();
+
+      /* ESERCIZIO 6
+               Scrivi una funzione che aggiunga un paragrafo al primo div
+            */
+
+      const addParagraph = function (div1) {
+        const piuP = document.getElementById("first-div");
+        const nuovoP = document.createElement("p");
+        nuovoP.innerText = "Questo è un nuovo paragrafo";
+        piuP.appendChild(nuovoP);
+      };
+      addParagraph();
+
+      /* ESERCIZIO 7
+               Scrivi una funzione che faccia scomparire la prima lista non ordinata
+            */
+
+      const hideFirstUl = function () {
+        const tolgoPrimaLista = document.getElementById("firstList");
+        tolgoPrimaLista.remove();
+      };
+      hideFirstUl();
+
+      /* ESERCIZIO 8
+               Scrivi una funzione che renda verde il background di ogni lista non ordinata
+              */
+
+      const paintItGreen = function (background) {
+        const allList = document.querySelectorAll("ul");
+        for (let i = 0; i < allList.length; i++) {
+          allList[i].style.backgroundColor = "green";
+        }
+      };
+      paintItGreen();
+
+      /* ESERCIZIO 9
+             Scrivi una funzione che rimuova l'ultima lettera dall'h1 ogni volta che l'utente lo clicca
+            */
+
+      const makeItClickable = function (click) {
+        const h1change = document.querySelector("h1");
+        h1change.addEventListener("click", function () {
+          h1change.innerText = h1change.innerText.slice(0, -1);
+        });
+      };
+      makeItClickable();
+
+      /* ESERCIZIO 10
+               Crea una funzione che, al click sul footer, riveli l'URL del link interno come contenuto di un alert()
+              */
+
+      const revealFooterLink = function () {
+        const foot = document.querySelector("footer");
+        const linkfoot = foot.querySelector("a");
+        foot.addEventListener("click", function () {
+          alert(linkfoot.href);
+        });
+      };
+      revealFooterLink();
+
+      /* ESERCIZIO 11
+               Crea una funzione che crei una tabella nell'elemento con id "tableArea".
+               La tabella avrà 5 elementi e questa struttura: immagine, nome prodotto, quantità, prezzo
+            */
+
+      const generateTable = function () {
+        const tabella = document.getElementById("tableArea");
+        const creo = document.createElement("table");
+        table.style.border = " 2px solid black";
+        table.style.borderCollapse = "collapse";
+      };
+
+      /* ESERCIZIO 12
+               Crea una funzione che aggiunga una riga alla tabella precedentemente creata e fornisca i dati necessari come parametri
+            */
+
+      const addRow = function () {};
+
+      /* ESERCIZIO 14
+              Crea una funzione che nasconda le immagini della tabella quando eseguita
+            */
+
+      const hideAllImages = function () {};
+
+      /* EXTRA ESERCIZIO 15
+              Crea una funzione che cambi il colore del h2 con id "changeMyColor" con un colore random ad ogni click ricevuto
+            */
+
+      const changeColorWithRandom = function () {};
+    </script>
+  </body>
+</html>
